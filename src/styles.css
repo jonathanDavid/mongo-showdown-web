@@ -1,0 +1,93 @@
+/* Mongo Showdown — dark-only ring. Series palette (#0ea45c vs #5d84d6)
+   validated for the dark surface with the dataviz six-checks script. */
+:root {
+  --bg: #101413;
+  --surface: #181d1c;
+  --border: #262e2c;
+  --text: #e8edeb;
+  --muted: #9aa8a4;
+  --faint: #5f6d69;
+  --mongoose: #0ea45c;
+  --native: #5d84d6;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+.hero { margin-bottom: 2.5rem; }
+.eyebrow { font-family: ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--faint); text-transform: uppercase; margin: 0 0 0.4rem; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); margin: 0 0 0.8rem; letter-spacing: -0.01em; }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 1.2rem; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend-item i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend-p95 { background: none !important; border-left: 2px solid var(--text); height: 14px !important; width: 0 !important; border-radius: 0 !important; opacity: 0.7; }
+
+.op {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.1rem;
+}
+.op-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; }
+.op h3 { margin: 0; font-size: 1.08rem; }
+.op-detail { margin: 0.15rem 0 0; color: var(--faint); font-size: 0.8rem; font-family: ui-monospace, monospace; }
+.op-ratio {
+  font-size: 0.8rem; color: var(--muted); white-space: nowrap;
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.7rem;
+}
+.op-ratio strong { color: var(--native); }
+
+.op-chart { margin: 1rem 0 0.4rem; display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 74px 1fr 76px; align-items: center; gap: 0.7rem; }
+.bar-series { font-size: 0.78rem; color: var(--muted); text-align: right; }
+.bar-track { position: relative; height: 18px; background: #0c100f; border-radius: 5px; outline: none; }
+.bar-fill { height: 100%; border-radius: 4px; min-width: 3px; }
+.bar-p95 { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); opacity: 0.55; }
+.bar-value { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--text); }
+
+.bar-tooltip {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  background: #000c; border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.35rem 0.6rem; font-size: 0.75rem; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 3;
+}
+.bar-track:hover .bar-tooltip, .bar-track:focus-visible .bar-tooltip { opacity: 1; }
+
+.op-verdict { color: var(--muted); font-size: 0.9rem; margin: 0.7rem 0 0.8rem; max-width: 68ch; }
+
+.code-toggle {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 8px; padding: 0.35rem 0.8rem; font-size: 0.8rem; cursor: pointer;
+}
+.code-toggle:hover { color: var(--text); border-color: var(--faint); }
+.code-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem; }
+.code-pair figure { margin: 0; min-width: 0; }
+.code-pair figcaption { font-family: ui-monospace, monospace; font-size: 0.75rem; margin-bottom: 0.3rem; }
+.code-pair pre {
+  margin: 0; background: #0c100f; border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.8rem; font-size: 0.72rem; line-height: 1.5; overflow-x: auto; color: #cfd8d5;
+}
+@media (max-width: 700px) { .code-pair { grid-template-columns: 1fr; } }
+
+.table-view { margin: 1.6rem 0; color: var(--muted); }
+.table-view summary { cursor: pointer; font-size: 0.9rem; }
+.table-view table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.82rem; }
+.table-view th, .table-view td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.table-view th { color: var(--faint); font-weight: 600; }
+
+.honesty { margin-top: 2.2rem; border-top: 1px solid var(--border); padding-top: 1.4rem; }
+.honesty h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.honesty p { color: var(--muted); font-size: 0.85rem; max-width: 75ch; }
+.honesty a { color: var(--mongoose); }
+.honesty code { font-size: 0.8em; }
